@@ -1,6 +1,6 @@
 ---
 name: sigmaos-kernel-vanilla-maintenance
-description: Maintain SigmaOS-kernel-vanilla (sigmaos): SigmaOS kernel meta‑component for SigmaOS. Installs linux from the SigmaOS repository and applies the default SigmaOS boot‑parameters.
+description: "Maintain SigmaOS-kernel-vanilla (sigmaos): SigmaOS kernel meta‑component for SigmaOS. Installs linux from the SigmaOS repository and applies the default SigmaOS boot‑parameters."
 ---
 
 # SigmaOS-kernel-vanilla Maintenance & Parity Skill
