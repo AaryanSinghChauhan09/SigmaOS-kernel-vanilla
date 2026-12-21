@@ -1,34 +1,35 @@
 # SigmaOS-kernel-vanilla
 
-sigmaos-inspired Linux kernel configuration for SigmaOS.
+**Scaffold component** — a placeholder kernel-variant slot for
+vanilla upstream-compatible systems. The binary exposes a trivial `State`
+machine (`start`/`stop`, `running` flag) plus a version print; it
+does **not** build or boot a kernel.
 
-## Overview
+The real kernel work lives in
+[SigmaOS-kernel](https://github.com/AaryanSinghChauhan09/SigmaOS-kernel)
+(build) and
+[SigmaOS-kernel-image](https://github.com/AaryanSinghChauhan09/SigmaOS-kernel-image)
+(image assembly). This repo exists so distro-compat profiles can hang
+off a named variant without touching the core kernel repos.
 
-Provides a comprehensive kernel configuration optimized for sigmaos-based systems. Includes security hardening, performance tuning, and sigmaos-specific optimizations.
+## Library
 
-## Features
+- `State { running }` — `new()`, `start()`, `stop()` (errors on
+  double-start / stop-when-stopped)
 
-- **Security hardening**: KASAN, FORTIFY_SOURCE, STACKPROTECTOR, RANDOMIZE_BASE
-- **Performance tuning**: PREEMPT_DYNAMIC, CPU_FREQ governors, SLUB allocator
-- **Filesystem support**: BTRFS, EXT4, XFS, ZFS
-- **Hardware support**: GPU drivers, network drivers, storage controllers
-- **sigmaos optimizations**: Distro-specific kernel parameters
+## Build & Test
 
-## Configuration
-
-The kernel configuration is in `config` file. Boot parameters are in `kernel.params`.
-
-## Build
-
-```bash
-make defconfig
-./scripts/config --file config --enable CONFIG_VIRTIO
-make -j$(nproc)
-make modules_install install
+```sh
+cargo build
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
 ```
+
+Part of the SigmaOS multi-repository component ecosystem.
 
 ## See Also
 
-- [SigmaOS-kernel-generic](https://github.com/AaryanSinghChauhan09/SigmaOS-kernel-generic) — Generic kernel
-- [SigmaOS-sigma-kernel](https://github.com/AaryanSinghChauhan09/SigmaOS-sigma-kernel) — Core kernel implementation
-- [SigmaOS-initramfs](https://github.com/AaryanSinghChauhan09/SigmaOS-initramfs) — Initramfs builder
+- [SigmaOS-kernel](https://github.com/AaryanSinghChauhan09/SigmaOS-kernel) — kernel build
+- [SigmaOS-system-profile](https://github.com/AaryanSinghChauhan09/SigmaOS-system-profile) — system profiles
+- [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — bootable images + installers
