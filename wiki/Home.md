@@ -4,7 +4,7 @@ SigmaOS kernel meta‑component for SigmaOS. Installs linux from the SigmaOS rep
 
 ## Overview
 
-`SigmaOS-kernel-vanilla` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-kernel-vanilla` — SigmaOS kernel meta‑component for SigmaOS. Installs linux from the SigmaOS repository and applies the default SigmaOS boot‑parameters. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
