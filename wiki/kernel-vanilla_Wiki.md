@@ -1,6 +1,6 @@
 # SigmaOS-kernel-vanilla Component Wiki
 
-SigmaOS kernel meta‑component for SigmaOS. Installs linux from the SigmaOS repository and applies the default SigmaOS boot‑parameters.
+SigmaOS kernel meta‑component for SigmaOS. Installs linux from the SigmaOS repository and applies the default SigmaOS boot‑parameters
 
 ## Overview
 
