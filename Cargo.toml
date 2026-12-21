@@ -3,7 +3,7 @@ name = "sigmaos-kernel-vanilla"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS component: SigmaOS-kernel-vanilla"
+description = "SigmaOS kernel metaâcomponent for SigmaOS. Installs linux from the SigmaOS repository and applies the default SigmaOS bootâparameters."
 [[bin]]
 name = "sigmaos-kernel-vanilla"
 path = "src/main.rs"
