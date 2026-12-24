@@ -13,7 +13,7 @@ Use this skill whenever modifying `SigmaOS-kernel-vanilla` code, tests, manifest
 |-------|-------|
 | **Name** | `SigmaOS-kernel-vanilla` |
 | **Kebab** | `kernel-vanilla` |
-| **Description** | SigmaOS kernel meta‑component for SigmaOS. Installs linux from the SigmaOS repository and applies the default SigmaOS boot‑parameters. |
+| **Description** | Kernel meta‑component for SigmaOS. Installs linux from the SigmaOS repository and applies the default SigmaOS boot‑parameters. |
 | **Version** | 6.6.7 |
 | **Kind** | kernel |
 | **Category** | kernel |

@@ -10,7 +10,7 @@ format = "sigmaos-pkg"
 id = "sigmaos-kernel-vanilla"
 language = "rust"
 license = "GPL-3.0-or-later"
-description = "SigmaOS kernel meta‑component for SigmaOS. Installs linux from the SigmaOS repository and applies the default SigmaOS boot‑parameters."
+description = "Kernel meta‑component for SigmaOS. Installs linux from the SigmaOS repository and applies the default SigmaOS boot‑parameters."
 
 [component.metadata]
 category = "sigmaos"
