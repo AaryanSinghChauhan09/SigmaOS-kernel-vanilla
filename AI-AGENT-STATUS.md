@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-kernel-vanilla
 - **Description:** Kernel meta‑component for SigmaOS. Installs linux from the SigmaOS repository and applies the default SigmaOS boot‑parameters.
-- **Implementation:** Rust — 1 source file(s), ~50 LOC + 1 shell script(s), ~76 LOC
+- **Implementation:** Rust — 4 source file(s), ~437 LOC + 1 shell script(s), ~78 LOC
 - **Language:** rust · **Maturity:** Stable
-- **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** skills: add 10-distro parity benchmarks (2026-12-24)
+- **Tests:** `tests/` present · **CI workflows:** 1
+- **Last commit:** feat: implement vanilla kernel profile crate + CLI (was scaffold placeholder) (2026-12-26)
 - **Working tree:** clean
 
 ## Connection status

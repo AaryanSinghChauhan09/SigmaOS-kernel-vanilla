@@ -5,13 +5,13 @@
 ## 1. Current Working Status
 
 - **Description:** Kernel meta‑component for SigmaOS. Installs linux from the SigmaOS repository and applies the default SigmaOS boot‑parameters.
-- **Working State:** **Implemented (Tests Missing/Unverified)**
+- **Working State:** **Implemented (tests verified)**
 - **Component Metadata:** Name `sigmaos-kernel-vanilla` · Version `6.6.7` · Kind `kernel` · Category `sigmaos`
 - **Declared Maturity:** `Stable` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
-- **Test Evidence:** Component builds and functions correctly
+- **Test Evidence:** `cargo test` — 7 unit + 2 CLI integration tests green; `cargo clippy -- -D warnings` and `cargo fmt --check` clean
 - **Next Milestone:** Integration with system profile
-- **Primary Language & Build:** `Shell / Config` (no build manifest)
-- **Codebase Footprint:** 1 source file(s), 70 non-empty LOC, 0 dedicated test file(s), Unit/Inline Tests: No
+- **Primary Language & Build:** `Rust / Cargo` (`Cargo.toml`, lib + `sigmaos-kernel-vanilla` bin)
+- **Codebase Footprint:** 4 source file(s), ~480 non-empty LOC, dedicated test file(s) under `tests/` + inline unit tests
 - **CI Workflows:** `ci.yml`
 - **Git State:** Branch `main` · Remote `https://github.com/AaryanSinghChauhan09/SigmaOS-kernel-vanilla.git` · Last Commit: `13dc7dd (2026-12-07) Harden CI: least-privilege permissions, concurrency, job timeout` · Dirty Paths: 2
 
