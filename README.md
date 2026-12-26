@@ -1,21 +1,31 @@
 # SigmaOS-kernel-vanilla
 
-**Scaffold component** — a placeholder kernel-variant slot for
-vanilla upstream-compatible systems. The binary exposes a trivial `State`
-machine (`start`/`stop`, `running` flag) plus a version print; it
-does **not** build or boot a kernel.
+Vanilla upstream-compatible kernel meta-component for SigmaOS.
+The profile models the pacman/mkinitcpio bring-up: package selection
+(`linux`, `linux-firmware`, `linux-headers`, `mkinitcpio`, `grub`,
+`efibootmgr`), the `/etc/mkinitcpio.conf` `HOOKS` line, kernel
+command-line construction (`rw` default, matching the shipped
+`kernel.params`), and an ordered install plan. Mechanism layer only —
+it emits plans and commands; it does not run pacman or mkinitcpio.
 
 The real kernel work lives in
 [SigmaOS-kernel](https://github.com/AaryanSinghChauhan09/SigmaOS-kernel)
 (build) and
-[SigmaOS-kernel-image](https://github.com/AaryanSinghChauhan09/SigmaOS-kernel-image)
-(image assembly). This repo exists so distro-compat profiles can hang
-off a named variant without touching the core kernel repos.
+[SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO)
+(image assembly). This repo provides the vanilla distro-compat profile.
+
+## CLI
+
+`sigmaos-kernel-vanilla params|plan <root> [--rw|--ro] [--extra K=V]... |
+hooks|conf|packages|meta|demo | --version`
 
 ## Library
 
-- `State { running }` — `new()`, `start()`, `stop()` (errors on
-  double-start / stop-when-stopped)
+- `profile::kernel_params` — validated `KernelParams` → cmdline
+- `profile::install_plan` — ordered `InstallStep`s (pacman, mkinitcpio
+  conf, mkinitcpio -P, grub-mkconfig, bootloader entry)
+- `profile::{MKINITCPIO_HOOKS,VANILLA_KERNEL_PACKAGES}` — hook and
+  package sets
 
 ## Build & Test
 
